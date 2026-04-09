@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Untuk Kamu ♥</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #fff5f7;
+      font-family: Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.18); }
+    }
+    @keyframes petals {
+      0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+    @keyframes popIn {
+      0%   { transform: scale(0.5); opacity: 0; }
+      70%  { transform: scale(1.1); }
+      100% { transform: scale(1);   opacity: 1; }
+    }
+    @keyframes wiggle {
+      0%,100% { transform: rotate(0deg); }
+      25%     { transform: rotate(-4deg); }
+      75%     { transform: rotate(4deg); }
+    }
+
+    #petals-container {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+
+    .wrapper {
+      position: relative; z-index: 1;
+      max-width: 560px; width: 100%;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    /* ---- header ---- */
+    .header { text-align: center; margin-bottom: 2rem; }
+    .big-heart {
+      font-size: 48px; color: #e85d8a; display: inline-block;
+      animation: heartbeat 1.5s ease-in-out infinite; margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      font-size: 12px; letter-spacing: 0.2em; color: #999;
+      text-transform: uppercase; font-family: Arial, sans-serif;
+    }
+
+    /* ---- surat ---- */
+    .card {
+      background: #fff; border: 1px solid #f0d0da; border-radius: 16px;
+      padding: 2rem 2.5rem; margin-bottom: 1.5rem;
+      box-shadow: 0 4px 24px rgba(232,93,138,.08);
+    }
+    .divider { display: flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; }
+    .divider-line { height: 1px; flex: 1; background: #f0d0da; }
+    .divider-text { font-size: 11px; color: #bbb; letter-spacing: .15em; font-family: Arial,sans-serif; }
+    .letter-text { font-size: 15px; line-height: 1.9; color: #555; margin-bottom: 1.2rem; }
+    .letter-text.dark { color: #333; }
+    .highlight-box {
+      text-align: center; padding: 1.5rem; background: #fff5f7;
+      border-radius: 10px; border: 1px solid #f0d0da; margin-top: 1.5rem;
+    }
+    .highlight-box h2 { font-size: 20px; font-weight: 600; color: #c0365e; margin-bottom: .5rem; }
+    .highlight-box p  { font-size: 13px; color: #aaa; font-family: Arial,sans-serif; }
+
+    /* ---- mini cards ---- */
+    .cards-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+    .mini-card {
+      background: #fff; border: 1px solid #f0d0da; border-radius: 10px;
+      padding: 1rem; text-align: center;
+      box-shadow: 0 2px 10px rgba(232,93,138,.06);
+    }
+    .mini-card:nth-child(1) { animation: float 3s ease-in-out infinite; }
+    .mini-card:nth-child(2) { animation: float 3s ease-in-out infinite .4s; }
+    .mini-card:nth-child(3) { animation: float 3s ease-in-out infinite .8s; }
+    .mini-card .emoji { font-size: 22px; margin-bottom: 6px; }
+    .mini-card p { font-size: 11px; color: #999; line-height: 1.4; font-family: Arial,sans-serif; }
+
+    /* ---- proposal card ---- */
+    .proposal-card {
+      background: #fff; border: 1px solid #f0d0da; border-radius: 16px;
+      padding: 2rem 2.5rem; margin-bottom: 1.5rem;
+      box-shadow: 0 4px 24px rgba(232,93,138,.08); text-align: center;
+    }
+    .proposal-question {
+      font-size: 22px; font-weight: 600; color: #c0365e;
+      margin-bottom: .5rem; display: inline-block;
+      animation: wiggle 2s ease-in-out infinite;
+    }
+    .proposal-sub { font-size: 13px; color: #bbb; font-family: Arial,sans-serif; margin-bottom: 1.5rem; }
+
+    /*
+      btn-area: kotak relatif tempat kedua tombol hidup.
+      Tinggi cukup supaya btn-no bisa kabur ke atas/bawah.
+    */
+    #btn-area {
+      position: relative;
+      width: 100%;
+      height: 110px;
+    }
+
+    /* btn-yes: tengah-kiri, posisi absolut tetap */
+    #btn-yes {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-120px, -50%);
+      background: #e85d8a; color: #fff;
+      border: none; border-radius: 50px;
+      padding: .75rem 2rem;
+      font-size: 15px; font-family: Arial,sans-serif;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(232,93,138,.35);
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    #btn-yes:hover {
+      background: #d04070;
+      transform: translate(-120px, -50%) scale(1.07);
+    }
+
+    /* btn-no: posisi awal tengah-kanan, digerakkan JS */
+    #btn-no {
+      position: absolute;
+      background: #fff; color: #aaa;
+      border: 1px solid #ddd; border-radius: 50px;
+      padding: .75rem 2rem;
+      font-size: 15px; font-family: Arial,sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      /* transisi smooth */
+      transition: left .15s cubic-bezier(.25,.46,.45,.94),
+                  top  .15s cubic-bezier(.25,.46,.45,.94);
+    }
+    #btn-no:hover { background: #fafafa; }
+
+    /* ---- response ---- */
+    #response-yes, #response-no {
+      display: none; text-align: center; padding: 2.5rem;
+      background: #fff; border: 1px solid #f0d0da; border-radius: 16px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 24px rgba(232,93,138,.08);
+      animation: popIn .5s ease forwards;
+    }
+    .big-emoji { font-size: 52px; margin-bottom: 1rem; }
+    #response-yes h2 { font-size: 22px; color: #c0365e; margin-bottom: .75rem; }
+    #response-yes p  { font-size: 14px; color: #888; font-family: Arial,sans-serif; line-height: 1.7; }
+    #response-no  h2 { font-size: 18px; color: #aaa; margin-bottom: .75rem; }
+    #response-no  p  { font-size: 13px; color: #bbb; font-family: Arial,sans-serif; }
+
+    .footer-text {
+      text-align: center; font-size: 12px; color: #bbb;
+      margin-top: 1rem; letter-spacing: .1em; font-family: Arial,sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<div id="petals-container"></div>
+
+<div class="wrapper">
+
+  <div class="header">
+    <div class="big-heart">♥</div>
+    <p class="subtitle">untuk kamu</p>
+  </div>
+
+  <div class="card">
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-text">SEPUCUK SURAT</span>
+      <div class="divider-line"></div>
+    </div>
+    <p class="letter-text">Hai, kamu yang selalu ada di pikiranku...</p>
+    <p class="letter-text dark">Ada hal yang sudah lama ingin aku sampaikan. Setiap kali kita bertemu, ada sesuatu yang hangat menyebar di dadaku — seperti secangkir teh di pagi hari, seperti sinar matahari setelah hujan panjang.</p>
+    <p class="letter-text dark">Kamu mungkin tidak tahu betapa caramu tertawa bisa membuat hariku menjadi lebih cerah. Atau bagaimana satu pesan darimu saja sudah cukup untuk membuatku tersenyum sepanjang hari.</p>
+    <p class="letter-text dark">Aku tidak punya kata-kata yang cukup indah untuk menggambarkan apa yang aku rasakan. Tapi izinkan aku mencoba dengan cara yang paling sederhana &mdash;</p>
+    <div class="highlight-box">
+      <h2>Aku suka kamu. ♥</h2>
+      <p>dengan segenap hati yang tulus</p>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="mini-card"><div class="emoji">🌹</div><p>Kamu mekar seperti mawar pagi</p></div>
+    <div class="mini-card"><div class="emoji">✨</div><p>Senyummu lebih terang dari bintang</p></div>
+    <div class="mini-card"><div class="emoji">🌙</div><p>Kamu adalah hal terindah di hariku</p></div>
+  </div>
+
+  <!-- PROPOSAL -->
+  <div class="proposal-card" id="proposal-section">
+    <div class="proposal-question">Mau nggak jadi pacarku? 🥺</div>
+    <p class="proposal-sub">tolong pilih dengan bijak ya...</p>
+
+    <div id="btn-area">
+      <button id="btn-yes" onclick="answerYes()">💖 Iya, mau!</button>
+      <button id="btn-no"  onclick="answerNo()">Tidak 🙅</button>
+    </div>
+  </div>
+
+  <div id="response-yes">
+    <div class="big-emoji">🥳💖</div>
+    <h2>Yeay! Aku senang banget!</h2>
+    <p>Makasih udah mau jadi bagian dari hidupku.<br>Aku janji akan selalu ada buat kamu. ♥</p>
+  </div>
+
+  <div id="response-no">
+    <div class="big-emoji">🥺</div>
+    <h2>Oh... tidak apa-apa.</h2>
+    <p>Aku tetap akan menyayangimu dari jauh.</p>
+  </div>
+
+  <p class="footer-text">— dari seseorang yang menyayangimu —</p>
+</div>
+
+<script>
+  /* ===== PETALS ===== */
+  function createPetal() {
+    const c = document.getElementById('petals-container');
+    const p = document.createElement('div');
+    p.textContent = ['🌸','🌺','💕','🌹','💗'][Math.floor(Math.random()*5)];
+    p.style.cssText = `position:fixed;top:-30px;left:${Math.random()*100}%;font-size:${12+Math.random()*14}px;animation:petals ${4+Math.random()*4}s linear forwards;pointer-events:none;opacity:0.7;`;
+    c.appendChild(p);
+    setTimeout(() => p.remove(), 8000);
+  }
+  setInterval(createPetal, 900);
+
+  /* ===== NO-BUTTON ESCAPE ===== */
+  const btnNo  = document.getElementById('btn-no');
+  const area   = document.getElementById('btn-area');
+
+  // posisi btn-no (relatif terhadap #btn-area)
+  let noX = 0, noY = 0;
+
+  function placeNoBtn() {
+    const aW = area.offsetWidth;
+    const aH = area.offsetHeight;
+    const bW = btnNo.offsetWidth  || 120;
+    const bH = btnNo.offsetHeight || 44;
+    // mulai di kanan-tengah
+    noX = aW / 2 + 20;
+    noY = (aH - bH) / 2;
+    setNoPos();
+  }
+
+  function setNoPos() {
+    btnNo.style.left = noX + 'px';
+    btnNo.style.top  = noY + 'px';
+  }
+
+  // Jalankan setelah layout selesai
+  window.addEventListener('load', () => { setTimeout(placeNoBtn, 50); });
+  window.addEventListener('resize', placeNoBtn);
+
+  area.addEventListener('mousemove', function(e) {
+    const rect = area.getBoundingClientRect();
+    const aW   = area.offsetWidth;
+    const aH   = area.offsetHeight;
+    const bW   = btnNo.offsetWidth;
+    const bH   = btnNo.offsetHeight;
+
+    // koordinat mouse relatif area
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+
+    // center tombol saat ini
+    const cx = noX + bW / 2;
+    const cy = noY + bH / 2;
+
+    const dx   = mx - cx;
+    const dy   = my - cy;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    if (dist < 90) {
+      const angle = Math.atan2(dy, dx);
+      const power = (90 - dist) / 90; // makin dekat makin kencang
+      const flee  = 90 * power;
+
+      let nx = noX - Math.cos(angle) * flee;
+      let ny = noY - Math.sin(angle) * flee;
+
+      // clamp dalam batas area
+      const pad = 8;
+      nx = Math.max(pad, Math.min(aW - bW - pad, nx));
+      ny = Math.max(pad, Math.min(aH - bH - pad, ny));
+
+      noX = nx;
+      noY = ny;
+      setNoPos();
+    }
+  });
+
+  /* ===== ANSWERS ===== */
+  function answerYes() {
+    document.getElementById('proposal-section').style.display = 'none';
+    document.getElementById('response-yes').style.display = 'block';
+    burst();
+  }
+  function answerNo() {
+    document.getElementById('proposal-section').style.display = 'none';
+    document.getElementById('response-no').style.display = 'block';
+  }
+  function burst() {
+    for (let i = 0; i < 24; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.textContent = ['♥','💕','🌹','🎉','✨'][Math.floor(Math.random()*5)];
+        h.style.cssText = `position:fixed;bottom:${40+Math.random()*60}px;left:${5+Math.random()*90}%;font-size:${18+Math.random()*22}px;pointer-events:none;z-index:9999;animation:petals ${1+Math.random()*1.2}s ease-out forwards;`;
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 2500);
+      }, i * 55);
+    }
+  }
+</script>
+
+</body>
+</html>
